@@ -1,0 +1,7 @@
+{
+  "task": "get_s3_url",
+  "context": "sandbox_temp/dovt2/mnt/data/KeHoach_PhuQuoc_1.xlsx",
+  "params": {
+    "user_id": "dovt2"
+  }
+}

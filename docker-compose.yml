@@ -1,0 +1,13 @@
+services:
+  sandbox:
+    build: .
+    container_name: sandbox-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./sandbox_temp:/usr/src/app/sandbox_temp
+    env_file:
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+

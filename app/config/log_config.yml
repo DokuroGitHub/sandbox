@@ -1,0 +1,30 @@
+ENV: ${ENV}
+
+log:
+  version: 1
+  disable_existing_loggers: true
+  formatters:
+    standard:
+      format: "%(asctime)s - %(levelname)s - %(filename)s:%(lineno)s - %(message)s"
+  handlers:
+    console:
+      class: logging.StreamHandler
+      level: ${ELK_LOG_LEVEL}
+      formatter: standard
+      stream: ext://sys.stdout
+    elk:
+      class: app.utils.log.ElasticsearchHandler
+      host: ${ELK_LOG_NODE}
+      authorization: ${ELK_LOG_AUTHORIZATION}
+      index: ${ELK_LOG_INDEX_PREFIX}
+      level: ${ELK_LOG_LEVEL}
+      formatter: standard
+  root:
+    level: ${ELK_LOG_LEVEL}
+    handlers: [console]
+    propogate: yes
+  loggers:
+    app:
+      level: ${ELK_LOG_LEVEL}
+      handlers: [elk]
+      propogate: no
